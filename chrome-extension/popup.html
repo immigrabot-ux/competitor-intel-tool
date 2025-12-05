@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Competitor Ad Tracker</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <h1>Ad Tracker</h1>
+      <div class="header-actions">
+        <button id="refreshBtn" class="icon-btn" title="Refresh ads">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M23 4v6h-6M1 20v-6h6"></path>
+            <path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- Search Info -->
+    <div class="search-info" id="searchInfo">
+      <div class="info-row">
+        <span class="label">Query:</span>
+        <span class="value" id="searchQuery">-</span>
+      </div>
+      <div class="info-row">
+        <span class="label">Location:</span>
+        <span class="value" id="searchLocation">-</span>
+      </div>
+    </div>
+
+    <!-- Status -->
+    <div class="status" id="status">
+      <span class="status-text">Loading...</span>
+    </div>
+
+    <!-- Ads List -->
+    <div class="ads-container" id="adsContainer">
+      <div class="empty-state" id="emptyState">
+        <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="#ccc" stroke-width="1.5">
+          <circle cx="11" cy="11" r="8"></circle>
+          <path d="M21 21l-4.35-4.35"></path>
+        </svg>
+        <p>No PPC ads found on this page</p>
+        <p class="hint">Navigate to a Google search results page to capture ads</p>
+      </div>
+      <div class="ads-list" id="adsList"></div>
+    </div>
+
+    <!-- Actions -->
+    <div class="actions">
+      <button id="exportExcelBtn" class="btn btn-primary" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"></path>
+          <polyline points="7,10 12,15 17,10"></polyline>
+          <line x1="12" y1="15" x2="12" y2="3"></line>
+        </svg>
+        Export to Excel
+      </button>
+      <button id="sendToServerBtn" class="btn btn-secondary" disabled>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M22 2L11 13"></path>
+          <path d="M22 2L15 22L11 13L2 9L22 2z"></path>
+        </svg>
+        Sync to Server
+      </button>
+    </div>
+
+    <!-- Settings -->
+    <div class="settings">
+      <div class="setting-row">
+        <label for="serverUrl">Server URL:</label>
+        <input type="text" id="serverUrl" placeholder="http://localhost:3000" value="http://localhost:3000">
+      </div>
+      <div class="setting-row">
+        <label>
+          <input type="checkbox" id="autoSync">
+          Auto-sync new ads
+        </label>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span id="adCount">0 ads captured</span>
+      <span id="lastUpdated">-</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

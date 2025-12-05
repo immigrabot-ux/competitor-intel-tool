@@ -1,0 +1,39 @@
+{
+  "name": "competitor-intel-tool",
+  "version": "1.0.0",
+  "description": "Internal tool for tracking competitor Google Ads and managing Google Business reviews",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "nodemon src/server.js",
+    "test:serper": "node scripts/test-serper.js",
+    "test:screenshot": "node scripts/test-screenshot.js"
+  },
+  "keywords": [
+    "competitor-analysis",
+    "google-ads",
+    "serp",
+    "reviews"
+  ],
+  "author": "",
+  "license": "PRIVATE",
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.24.3",
+    "axios": "^1.6.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "exceljs": "^4.4.0",
+    "express": "^4.18.2",
+    "googleapis": "^128.0.0",
+    "puppeteer": "^21.6.0",
+    "puppeteer-core": "^24.32.0",
+    "puppeteer-extra": "^3.3.6",
+    "puppeteer-extra-plugin-stealth": "^2.11.2"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.2"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

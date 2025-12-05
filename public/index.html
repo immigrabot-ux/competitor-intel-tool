@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Competitor Intelligence Tool</title>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Mapbox Search CSS -->
+  <link rel="stylesheet" href="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.0/mapbox-gl-geocoder.css" type="text/css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Competitor Intelligence Tool</h1>
+      <nav>
+        <button class="tab active" data-view="ads">Ad Tracker</button>
+        <button class="tab" data-view="reviews">Reviews</button>
+      </nav>
+    </header>
+
+    <!-- Ad Tracker View -->
+    <main id="ads-view" class="view active">
+      <section class="search-section">
+        <!-- Multi-keyword textarea -->
+        <div class="search-box">
+          <textarea
+            id="keywords-input"
+            placeholder="Enter keywords (one per line):
+roofing near me
+roof repair
+roofing contractors"
+            rows="4"
+          ></textarea>
+          <button id="search-btn">Search All</button>
+        </div>
+
+        <!-- Live Location Toggle -->
+        <div class="live-location-toggle">
+          <label class="toggle-option">
+            <input type="checkbox" id="use-live-location" checked>
+            <span>Use my live location (Chrome's GPS)</span>
+          </label>
+        </div>
+
+        <!-- Address Search Section (hidden when live location is checked) -->
+        <div id="address-search" class="location-section hidden">
+          <div class="address-row">
+            <div id="geocoder-container" class="geocoder-container"></div>
+            <input type="hidden" id="address-input">
+          </div>
+        </div>
+
+        <!-- Legacy: State Selection Section (hidden by default) -->
+        <div id="states-search" class="location-section hidden">
+          <div class="locations">
+            <label><input type="checkbox" value="RI" checked> Rhode Island</label>
+            <label><input type="checkbox" value="MA" checked> Massachusetts</label>
+            <label><input type="checkbox" value="CT" checked> Connecticut</label>
+            <label><input type="checkbox" value="NH" checked> New Hampshire</label>
+            <label><input type="checkbox" value="NJ" checked> New Jersey</label>
+          </div>
+        </div>
+      </section>
+
+      <section id="status-section" class="status-section hidden">
+        <div class="batch-progress">
+          <span class="progress-text">Ready</span>
+          <span class="current-keyword"></span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill"></div>
+        </div>
+        <div class="detected-location hidden">
+          <span class="location-label">Detected location:</span>
+          <span class="location-value"></span>
+        </div>
+      </section>
+
+      <section id="results-section" class="results-section">
+        <div id="results-container"></div>
+      </section>
+
+      <section id="summary-section" class="summary-section hidden">
+        <span class="summary-text"></span>
+      </section>
+    </main>
+
+    <!-- Reviews View -->
+    <main id="reviews-view" class="view">
+      <!-- Connection Section (shown when not connected) -->
+      <section id="reviews-connect-section" class="reviews-connect-section">
+        <div class="connect-card">
+          <h2>Import Reviews from Google Maps</h2>
+          <p>Paste your Google Maps business URL to scrape and analyze reviews. Reviews will be automatically categorized by AI to find marketing gold and reviews that need attention.</p>
+
+          <div class="maps-url-input">
+            <input
+              type="text"
+              id="google-maps-url"
+              placeholder="https://www.google.com/maps/place/Your+Business+Name/..."
+              class="maps-url-field"
+            >
+            <button id="scrape-reviews-btn" class="connect-btn">Import Reviews</button>
+          </div>
+
+          <div class="maps-url-help">
+            <p><strong>How to get your Google Maps URL:</strong></p>
+            <ol>
+              <li>Go to <a href="https://maps.google.com" target="_blank">Google Maps</a></li>
+              <li>Search for your business</li>
+              <li>Copy the URL from your browser's address bar</li>
+            </ol>
+          </div>
+
+          <div class="divider"><span>or</span></div>
+          <button id="use-mock-reviews-btn" class="mock-btn">Use Demo Reviews</button>
+        </div>
+      </section>
+
+      <!-- Main Reviews Section (shown when connected) -->
+      <section id="reviews-main-section" class="reviews-main-section hidden">
+        <div class="reviews-header">
+          <div class="filters">
+            <select id="review-filter">
+              <option value="all">All Reviews</option>
+              <option value="social">Social Media Ready</option>
+              <option value="gold">Marketing Gold</option>
+              <option value="attention">Needs Attention</option>
+              <option value="positive">Positive</option>
+              <option value="negative">Negative</option>
+            </select>
+            <select id="review-sort">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="rating-high">Highest Rating</option>
+              <option value="rating-low">Lowest Rating</option>
+              <option value="story-score">Best Stories</option>
+            </select>
+          </div>
+          <div class="header-actions">
+            <button id="scrape-new-btn" class="sync-btn">Import New Business</button>
+            <button id="clear-reviews-btn" class="disconnect-btn">Clear Reviews</button>
+          </div>
+        </div>
+
+        <!-- Stats Summary -->
+        <section id="reviews-stats" class="reviews-stats hidden">
+          <div class="stat-card">
+            <span class="stat-number" id="total-reviews-count">0</span>
+            <span class="stat-label">Total Reviews</span>
+          </div>
+          <div class="stat-card social">
+            <span class="stat-number" id="social-count">0</span>
+            <span class="stat-label">Social Ready</span>
+          </div>
+          <div class="stat-card gold">
+            <span class="stat-number" id="gold-count">0</span>
+            <span class="stat-label">Marketing Gold</span>
+          </div>
+          <div class="stat-card attention">
+            <span class="stat-number" id="attention-count">0</span>
+            <span class="stat-label">Needs Attention</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number" id="positive-percent">0%</span>
+            <span class="stat-label">Positive</span>
+          </div>
+        </section>
+
+        <!-- Sync Progress -->
+        <section id="sync-progress" class="sync-progress hidden">
+          <div class="progress-message">Syncing reviews...</div>
+          <div class="progress-bar">
+            <div class="progress-fill"></div>
+          </div>
+        </section>
+
+        <section class="reviews-layout">
+          <aside class="reviews-sidebar">
+            <div class="sidebar-item" data-filter="social">
+              Social Media Ready <span class="count" id="sidebar-social-count">0</span>
+            </div>
+            <div class="sidebar-item" data-filter="gold">
+              Marketing Gold <span class="count" id="sidebar-gold-count">0</span>
+            </div>
+            <div class="sidebar-item" data-filter="attention">
+              Needs Attention <span class="count" id="sidebar-attention-count">0</span>
+            </div>
+            <div class="sidebar-item active" data-filter="all">
+              All Reviews <span class="count" id="sidebar-all-count">0</span>
+            </div>
+            <hr>
+            <div class="sidebar-header">By Topic</div>
+            <div id="topic-filters"></div>
+          </aside>
+
+          <div id="reviews-container" class="reviews-list">
+            <p class="empty-state">Click "Sync Reviews" to load your reviews.</p>
+          </div>
+        </section>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mapbox GL and Geocoder -->
+  <script src="https://api.mapbox.com/mapbox-gl-js/v2.15.0/mapbox-gl.js"></script>
+  <script src="https://api.mapbox.com/mapbox-gl-js/plugins/mapbox-gl-geocoder/v5.0.0/mapbox-gl-geocoder.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
